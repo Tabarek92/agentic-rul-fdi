@@ -94,4 +94,24 @@ Impact is reported as the change in RMSE, NASA score and overestimation rate.
 
 ## Results
 
-After running the commands above, see `results/summary.md` and `results/figures/`.
+`results/summary.md` and `results/figures/` hold the current results. Re-run `python -m rul report` after adding agent runs.
+
+**Conventional baseline** (Optuna, 20 runs per model, 60 runs total, about 75 min on an 8-core CPU):
+
+| Model | Val RMSE | Test RMSE |
+|---|---|---|
+| Random Forest | 13.22 | 11.96 |
+| XGBoost | 13.14 | 12.22 |
+| LSTM (selected on validation) | 12.87 | 12.89 |
+
+The selected LSTM has test MAE 9.38, NASA score 236 and an overestimation rate of 0.51.
+
+**FDI attacks on the baseline.** The three most RUL-correlated sensors are s11, s4 and s12. A drift attack on all three at 3 standard deviations raises test RMSE from 12.9 to 47.2 and makes every engine look healthier than it is (overestimation rate 1.0). FGSM on two sensors at the same strength reaches RMSE 42.7.
+
+**Detection.** At about a 1–2% false-alarm rate on clean test engines:
+
+- Isolation Forest flags 90% of bias-attacked engines, 75% of drift and 63% of FGSM.
+- The autoencoder flags 81% of bias, 63% of drift and 85% of FGSM.
+- Replay is the hardest attack for both detectors (49–57% flagged).
+
+**Agentic pipeline.** Not run yet because it needs `ANTHROPIC_API_KEY`. Run `python -m rul agents ...` as shown above.
