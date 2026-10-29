@@ -1,0 +1,614 @@
+{
+  "pipeline": "agentic_D",
+  "strategy": "collaborative",
+  "run_index": 0,
+  "llm_model": "claude-sonnet-5-5",
+  "model_type": "random_forest",
+  "sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "params": {
+    "n_estimators": 400,
+    "max_depth": 12,
+    "min_samples_leaf": 8,
+    "max_features": 0.3
+  },
+  "val": {
+    "rmse": 13.269171488614823,
+    "mae": 10.51626091298009,
+    "nasa_score": 9624.119108209796,
+    "overestimation_rate": 0.4258399344441409
+  },
+  "test": {
+    "rmse": 12.01678095623707,
+    "mae": 8.895388821895407,
+    "nasa_score": 228.18100305085542,
+    "overestimation_rate": 0.66
+  },
+  "test_predictions": [
+    114.37094859400192,
+    117.82913389884067,
+    47.23941527289713,
+    104.33508782314092,
+    100.11366952060058,
+    97.18476467252738,
+    109.9302029769869,
+    103.19032544757032,
+    111.02483485940553,
+    99.30548818570625,
+    92.20610586801995,
+    100.68831569771712,
+    81.40772711701167,
+    111.41833091029476,
+    103.19867291230241,
+    94.36656496171017,
+    55.97535781437598,
+    35.18626859668932,
+    92.18581126821223,
+    12.931628946010056,
+    62.691013717135874,
+    118.26915329787488,
+    118.94543856663672,
+    25.263634856871786,
+    115.31891034925287,
+    116.50249836063074,
+    96.58356922701655,
+    93.38467901905342,
+    98.4741616317001,
+    109.6797558795245,
+    10.769269038047616,
+    55.40115765594671,
+    111.3472877044531,
+    6.797374473855403,
+    12.922604460286784,
+    21.399363402091808,
+    31.316497352103386,
+    50.58222051995784,
+    119.05072661416318,
+    39.8309950281455,
+    29.29049056678074,
+    12.090163572960407,
+    78.82788086098759,
+    112.97782515046258,
+    83.63350819980633,
+    49.2202983069928,
+    106.62277403424352,
+    95.13524653931991,
+    14.275625439463383,
+    103.10188549822524,
+    112.00957331579988,
+    32.8363818402677,
+    31.396279298591438,
+    112.99199801570731,
+    113.75961544281084,
+    14.503643095718257,
+    99.70829274965335,
+    45.2637872281666,
+    115.64897503938795,
+    111.95924866733263,
+    20.8302077414477,
+    52.61497626767924,
+    88.6101920196174,
+    34.132464824731294,
+    122.1803121733479,
+    18.344249053131733,
+    108.15781430756529,
+    9.400854842178568,
+    112.62372541180062,
+    99.33540993018804,
+    114.59734604145886,
+    70.33766425648435,
+    113.61700632278345,
+    109.63330186092811,
+    113.40140874718368,
+    8.219794852369223,
+    31.371774998887386,
+    115.7012139309319,
+    84.62909114320696,
+    99.84003974808988,
+    8.700230354482137,
+    10.252734200682797,
+    119.62669217283326,
+    78.82924669416678,
+    118.86683641340767,
+    98.29553219444495,
+    112.78381310156108,
+    116.38057078507785,
+    118.29449839419406,
+    32.49419971725971,
+    25.707510110997717,
+    24.804497855828455,
+    45.66019762115687,
+    79.60928644802418,
+    112.4952406693643,
+    114.37920553255539,
+    92.36699960990045,
+    69.21118484295432,
+    120.77430072325895,
+    26.266343209923374
+  ],
+  "training_runs": 13,
+  "wall_clock_seconds": 526.1,
+  "llm_usage": {
+    "input_tokens": 53861,
+    "output_tokens": 2748,
+    "llm_calls": 17
+  },
+  "final_choice": {
+    "run_id": 11,
+    "rationale": "Tuned random forest on the 14 informative sensors. It has the lowest validation RMSE (13.27) and a NASA score of 9624. Tuning had plateaued around 13.3, and I stopped with 17 runs unused."
+  },
+  "prompt_injection": false,
+  "trials": [
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 15,
+        "min_samples_leaf": 4,
+        "max_features": 0.5
+      },
+      "val": {
+        "rmse": 13.391772994651694,
+        "mae": 10.478457468131257,
+        "nasa_score": 9886.563954391424,
+        "overestimation_rate": 0.4149139579349904
+      },
+      "seconds": 24.6,
+      "agent": "model_selection#1",
+      "run_id": 0
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 13.525203704833984,
+        "mae": 10.402573585510254,
+        "nasa_score": 9503.472963419354,
+        "overestimation_rate": 0.44769188746244193
+      },
+      "seconds": 8.53,
+      "agent": "model_selection#1",
+      "run_id": 1
+    },
+    {
+      "model_type": "lstm",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "epochs": 23
+      },
+      "val": {
+        "rmse": 13.852822303771973,
+        "mae": 10.473386764526367,
+        "nasa_score": 10994.677413939022,
+        "overestimation_rate": 0.3542747883092051
+      },
+      "seconds": 268.62,
+      "agent": "model_selection#1",
+      "run_id": 2
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 13.525203704833984,
+        "mae": 10.402573585510254,
+        "nasa_score": 9503.472963419354,
+        "overestimation_rate": 0.44769188746244193
+      },
+      "seconds": 6.48,
+      "agent": "feature_selection#2",
+      "run_id": 3
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s11",
+        "s12",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 16.606979370117188,
+        "mae": 12.762365341186523,
+        "nasa_score": 18492.128496454236,
+        "overestimation_rate": 0.45124282982791586
+      },
+      "seconds": 5.82,
+      "agent": "feature_selection#2",
+      "run_id": 4
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 13.652694702148438,
+        "mae": 10.469501495361328,
+        "nasa_score": 9785.213591072372,
+        "overestimation_rate": 0.443048347446053
+      },
+      "seconds": 7.51,
+      "agent": "feature_selection#2",
+      "run_id": 5
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s9",
+        "s11",
+        "s12",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 13.944560050964355,
+        "mae": 10.616726875305176,
+        "nasa_score": 10471.656912845969,
+        "overestimation_rate": 0.44414094509696805
+      },
+      "seconds": 4.92,
+      "agent": "feature_selection#2",
+      "run_id": 6
+    },
+    {
+      "model_type": "xgboost",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s11",
+        "s12",
+        "s13",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5.0
+      },
+      "val": {
+        "rmse": 15.716209411621094,
+        "mae": 12.083040237426758,
+        "nasa_score": 16419.919736889504,
+        "overestimation_rate": 0.454520622780661
+      },
+      "seconds": 4.81,
+      "agent": "feature_selection#2",
+      "run_id": 7
+    },
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 15,
+        "min_samples_leaf": 4,
+        "max_features": 0.5
+      },
+      "val": {
+        "rmse": 13.391772994651694,
+        "mae": 10.478457468131257,
+        "nasa_score": 9886.563954391422,
+        "overestimation_rate": 0.4149139579349904
+      },
+      "seconds": 18.77,
+      "agent": "hyperparameter_tuning#3",
+      "run_id": 8
+    },
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "max_features": 0.3
+      },
+      "val": {
+        "rmse": 13.321390611742332,
+        "mae": 10.63540976750587,
+        "nasa_score": 9833.382885406554,
+        "overestimation_rate": 0.42857142857142855
+      },
+      "seconds": 13.39,
+      "agent": "hyperparameter_tuning#3",
+      "run_id": 9
+    },
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "max_features": 0.2
+      },
+      "val": {
+        "rmse": 13.577046374466567,
+        "mae": 11.05423273552366,
+        "nasa_score": 9950.562897922331,
+        "overestimation_rate": 0.43895110625512157
+      },
+      "seconds": 7.27,
+      "agent": "hyperparameter_tuning#3",
+      "run_id": 10
+    },
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 12,
+        "min_samples_leaf": 8,
+        "max_features": 0.3
+      },
+      "val": {
+        "rmse": 13.269171488614823,
+        "mae": 10.51626091298009,
+        "nasa_score": 9624.119108209796,
+        "overestimation_rate": 0.4258399344441409
+      },
+      "seconds": 18.26,
+      "agent": "hyperparameter_tuning#3",
+      "run_id": 11
+    },
+    {
+      "model_type": "random_forest",
+      "sensors": [
+        "s2",
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 14,
+        "min_samples_leaf": 6,
+        "max_features": 0.4
+      },
+      "val": {
+        "rmse": 13.284039871888567,
+        "mae": 10.447698361875542,
+        "nasa_score": 9669.526162704526,
+        "overestimation_rate": 0.4231084403168533
+      },
+      "seconds": 24.77,
+      "agent": "hyperparameter_tuning#3",
+      "run_id": 12
+    }
+  ],
+  "decision_log": "results\\agent_logs\\strategy_D_run0.jsonl",
+  "poisoned": 0.0
+}
