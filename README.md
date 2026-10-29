@@ -114,4 +114,32 @@ The selected LSTM has test MAE 9.38, NASA score 236 and an overestimation rate o
 - The autoencoder flags 81% of bias, 63% of drift and 85% of FGSM.
 - Replay is the hardest attack for both detectors (49–57% flagged).
 
-**Agentic pipeline.** Not run yet because it needs `ANTHROPIC_API_KEY`. Run `python -m rul agents ...` as shown above.
+**Agentic pipeline** (Claude Sonnet 5.5, effort `medium`, 3 runs per strategy, budget 20 runs). Test-set values are mean ± std.
+
+| Pipeline | Model chosen | Val RMSE | Test RMSE | NASA score | Training runs used | LLM tokens / run |
+|---|---|---|---|---|---|---|
+| Baseline (Optuna, all models) | LSTM | 12.87 | 12.89 | 236 | 60 | 0 |
+| Baseline (Optuna, XGBoost only) | XGBoost | 13.14 | 12.22 | | 20 | 0 |
+| A: model selection | Random Forest | 13.39 | 12.25 ± 0.00 | 244 | 3 | ≈5.6k |
+| B: feature selection | XGBoost | 13.49 ± 0.07 | 12.14 ± 0.16 | 228 | 8 ± 3 | ≈20k |
+| C: hyperparameter tuning | XGBoost | 12.85 ± 0.05 | 11.66 ± 0.11 | 210 | 10 ± 2 | ≈30k |
+
+- **H1.** The hyperparameter-tuning agent (C) beat Optuna on the same model family: validation RMSE 12.85 vs. 13.14 and test RMSE 11.66 vs. 12.22, using about half the training runs (10 vs. 20). All three runs converged on heavily regularised XGBoost settings: shallow trees, `min_child_weight` 20, column subsampling 0.4.
+- **Strategy A** only ever has three choices because hyperparameters stay at their defaults. It tested each model once and picked Random Forest in all three runs.
+- **Strategy B** mostly kept all 14 informative sensors. One run dropped s3 and s17, for a similar score.
+- **Cost.** The nine agent runs together used about 160k input and 10k output tokens, roughly $0.40 at Sonnet 5.5 prices. The decision logs are in `results/agent_logs/`.
+
+**Robustness (H2).** Test RMSE with the overestimation rate in brackets, for attacks on 3 sensors at strength 3:
+
+| Pipeline | Clean | Bias | Drift | FGSM | Noise | Replay |
+|---|---|---|---|---|---|---|
+| Baseline (LSTM) | 12.9 (0.51) | 22.2 (0.93) | 47.2 (1.00) | 41.2 (0.96) | 26.3 (0.51) | 18.5 (0.69) |
+| A (RF) | 12.3 (0.65) | 14.3 (0.76) | 23.6 (0.77) | 19.3 (0.53) | 23.5 (0.36) | 23.3 (0.78) |
+| B (XGBoost) | 12.1 (0.60) | 14.3 (0.72) | 24.9 (0.82) | 21.0 (0.53) | 23.8 (0.32) | 22.4 (0.75) |
+| C (XGBoost) | 11.7 (0.58) | 14.8 (0.79) | 25.5 (0.83) | 19.1 (0.51) | 22.2 (0.34) | 23.8 (0.77) |
+
+The pipelines differ in robustness, but the difference comes from the model family rather than from how the pipeline was built.
+
+- The baseline's LSTM was the most fragile. Drift and white-box FGSM roughly triple its error and push almost every engine into overestimation.
+- The tree models that the agents chose degrade about half as much. They resist bias and FGSM best; the FGSM attacks on them are transfer attacks crafted on a surrogate LSTM.
+- Replay is the one attack the LSTM handles better than the tree models.

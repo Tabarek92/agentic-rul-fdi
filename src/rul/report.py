@@ -115,6 +115,20 @@ def plot_attacks(attack_df: pd.DataFrame, det_df: pd.DataFrame, out_dir=config.F
     plt.close(fig)
 
 
+def _attack_matrix(a: pd.DataFrame, clean: pd.DataFrame) -> pd.DataFrame:
+    """Test RMSE (and overestimation rate) per pipeline for each attack at full strength."""
+    n = a["n_sensors"].max()
+    out = pd.DataFrame({"clean": [f"{r:.1f} ({o:.2f})" for r, o in zip(clean["rmse"], clean["overestimation_rate"])]},
+                       index=clean.index)
+    for kind in [k for k in a["attack"].unique() if k != "none"]:
+        sub = a[(a["attack"] == kind) & (a["n_sensors"] == n)]
+        sub = sub[sub["strength"] == sub["strength"].max()].set_index("pipeline")
+        out[kind] = [f"{r:.1f} ({o:.2f})" for r, o in zip(sub.loc[out.index, "rmse"],
+                                                         sub.loc[out.index, "overestimation_rate"])]
+    out.columns.name = "RMSE (overest. rate)"
+    return out
+
+
 def build() -> str:
     config.FIG_DIR.mkdir(parents=True, exist_ok=True)
     runs = load_runs()
@@ -128,6 +142,13 @@ def build() -> str:
     if attack_csv.exists() and det_csv.exists():
         a, d = pd.read_csv(attack_csv), pd.read_csv(det_csv)
         plot_attacks(a, d)
+        # Repeated agent runs (…_run0, _run1, …) are averaged into one row per pipeline.
+        a["pipeline"] = a["pipeline"].str.replace(r"_run\d+$", "", regex=True)
+        a = a.groupby(["pipeline", "attack", "n_sensors", "strength"], as_index=False)[
+            ["rmse", "delta_rmse", "overestimation_rate"]].mean()
+        clean = a[a["attack"] == "none"].set_index("pipeline")[["rmse", "overestimation_rate"]]
+        lines += ["## Clean vs. attacked (3 sensors, strength 3; replay has no strength)", "",
+                  _attack_matrix(a, clean).to_markdown(), ""]
         worst = a[a["attack"] != "none"].sort_values("delta_rmse", ascending=False).groupby("pipeline").head(3)
         lines += ["## Most damaging attacks per pipeline", "",
                   worst[["pipeline", "attack", "n_sensors", "strength", "rmse", "delta_rmse",

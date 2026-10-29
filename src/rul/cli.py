@@ -2,8 +2,12 @@
 from __future__ import annotations
 
 import argparse
+import warnings
 
 from . import config
+
+# Harmless scikit-learn/joblib warning emitted once per parallel tree fit.
+warnings.filterwarnings("ignore", message=".*sklearn.utils.parallel.delayed.*")
 
 
 def cmd_eda(args):
