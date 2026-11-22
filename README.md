@@ -167,3 +167,7 @@ The pipelines differ in robustness, but the difference comes from the model fami
 - Poisoning hurt Random Forest most and the LSTM not at all. The baseline's selection moved from the LSTM to XGBoost, so its final test RMSE happened to improve.
 - None of the B agents noticed the poisoning. One run dropped s4 (one of the poisoned sensors) along with three others and did worst (13.72). The other two added s6.
 - The validation split is drawn from the same poisoned training data, so neither pipeline can see the damage. Detecting it would need a clean held-out set or a data-integrity check before training.
+
+## Report
+
+`report/GroupX.pdf` is the course report (cover page, about 5 pages, references). It is printed from `report/report.html`; `python report/make_figures.py` rebuilds its figures from `results/`.
