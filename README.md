@@ -170,4 +170,4 @@ The pipelines differ in robustness, but the difference comes from the model fami
 
 ## Report
 
-`report/GroupX.pdf` is the course report (cover page, about 5 pages, references). It is printed from `report/report.html`; `python report/make_figures.py` rebuilds its figures from `results/`.
+`report/GroupX.pdf` is the course report (cover page, about 5 pages, references), and `report/GroupX.docx` is the same report as an editable Word file. The PDF is printed from `report/report.html`; the Word file is built by `node report/make_docx.js` (needs the `docx` npm package); `python report/make_figures.py` rebuilds the figures from `results/`.
