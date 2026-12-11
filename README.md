@@ -1,7 +1,5 @@
 # Agentic AI vs. Conventional ML for Turbofan RUL Prediction under False Data Injection
 
-CS 5821 Machine Learning project: Samiha, Eman, Tabarek.
-
 The project asks two questions about Remaining Useful Life (RUL) prediction on the NASA C-MAPSS FD001 turbofan dataset:
 
 1. **H1.** Can an agentic AI pipeline (LLM agents doing feature selection, model selection and hyperparameter tuning through tools) match or beat a conventionally tuned pipeline when both get the same number of training runs?
